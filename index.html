@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LapCompare | Find Your Perfect Laptop</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="logo" href="#"><span class="logo-mark">L</span> LapCompare</a>
+    <nav>
+      <a href="#explore">Explore</a>
+      <a href="#compare">Compare</a>
+      <a href="#finder">Laptop Finder</a>
+      <a href="#about">About</a>
+    </nav>
+    <a class="nav-button" href="#compare">Compare now <span>↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR SMART LAPTOP GUIDE</div>
+        <h1>Choose smarter.<br><span>Compare better.</span></h1>
+        <p>Explore popular laptops, compare the specs that matter, and find the right machine for your next big idea.</p>
+        <div class="hero-actions">
+          <a class="primary-button" href="#explore">Explore laptops <span>→</span></a>
+          <a class="text-button" href="#compare">Start comparing</a>
+        </div>
+        <div class="hero-stats">
+          <div><strong id="modelCount">30+</strong><small>Laptop models</small></div>
+          <div><strong>8</strong><small>Key specifications</small></div>
+          <div><strong>100%</strong><small>Student friendly</small></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <div class="glow"></div>
+        <div class="floating-tag tag-one">⚡ Performance focused</div>
+        <div class="laptop-visual">
+          <div class="screen"><div class="screen-shine"></div><div class="screen-brand">LAPCOMPARE<span>.</span></div><div class="screen-line"></div><div class="screen-sub">Find your next upgrade</div></div>
+          <div class="keyboard-base"><div class="keys"></div><div class="trackpad"></div></div>
+        </div>
+        <div class="floating-tag tag-two">✦ Made for every budget</div>
+      </div>
+    </section>
+
+    <section class="trust-strip">
+      <span>FIND YOUR FIT</span><b>STUDY</b><i>✦</i><b>GAMING</b><i>✦</i><b>CREATIVE WORK</b><i>✦</i><b>EVERYDAY USE</b>
+    </section>
+
+    <section class="section" id="explore">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE COLLECTION</div><h2>Explore laptops<span>.</span></h2><p>Browse the collection and add up to three laptops to your comparison.</p></div>
+        <div class="collection-count"><strong id="visibleCount">30</strong><span>models available</span></div>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search model, brand or processor..."></label>
+        <select id="brandFilter" aria-label="Filter by brand"><option value="All">All brands</option></select>
+        <select id="typeFilter" aria-label="Filter by use"><option value="All">All categories</option><option>Student</option><option>Gaming</option><option>Creator</option><option>Business</option><option>Everyday</option></select>
+        <select id="sortFilter" aria-label="Sort laptops"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="score">Performance score</option></select>
+        <button class="clear-button" id="clearFilters">Clear</button>
+      </div>
+      <div class="filter-note"><span>TIP</span> Choose laptops from different brands to see how they compare.</div>
+      <div class="product-grid" id="productGrid"></div>
+      <div class="empty-state" id="emptyState" hidden>No laptops match your search. Try another keyword or clear the filters.</div>
+    </section>
+
+    <section class="compare-section" id="compare">
+      <div class="section-heading">
+        <div><div class="eyebrow">SIDE BY SIDE</div><h2>Compare your picks<span>.</span></h2><p>Select up to three laptops from the collection above.</p></div>
+        <button class="outline-button" id="clearCompare">Clear comparison ↺</button>
+      </div>
+      <div class="compare-picker" id="comparePicker"></div>
+      <div class="table-wrap" id="comparisonArea">
+        <table class="comparison-table">
+          <thead id="compareHead"></thead>
+          <tbody id="compareBody"></tbody>
+        </table>
+      </div>
+      <div class="compare-empty" id="compareEmpty"><div class="empty-icon">⇄</div><h3>Your comparison starts here</h3><p>Add two or three laptops to see their specifications side by side.</p><a href="#explore" class="text-button">Browse laptops ↑</a></div>
+      <div class="winner-box" id="winnerBox" hidden></div>
+    </section>
+
+    <section class="finder-section" id="finder">
+      <div class="finder-copy"><div class="eyebrow">NOT SURE WHAT TO PICK?</div><h2>Let's find your<br><span>perfect match.</span></h2><p>Choose what you mainly need a laptop for and we'll suggest a suitable option from this collection.</p></div>
+      <div class="finder-card">
+        <label for="purposeSelect">What will you use your laptop for?</label>
+        <select id="purposeSelect"><option value="Student">College / studying</option><option value="Gaming">Gaming</option><option value="Creator">Video editing & design</option><option value="Business">Office & business</option><option value="Everyday">Everyday browsing</option></select>
+        <label for="budgetSelect">Your maximum budget</label>
+        <select id="budgetSelect"><option value="50000">Up to ₹50,000</option><option value="70000">Up to ₹70,000</option><option value="100000">Up to ₹1,00,000</option><option value="150000">Up to ₹1,50,000</option><option value="250000">Flexible budget</option></select>
+        <button class="primary-button full-button" id="findLaptop">Find my laptop <span>→</span></button>
+        <div id="recommendationResult" class="recommendation-result" aria-live="polite">Your recommendation will appear here.</div>
+      </div>
+    </section>
+
+    <section class="why-section" id="about">
+      <div class="eyebrow">WHY LAPCOMPARE?</div><h2>Less confusion.<br><span>Better decisions.</span></h2>
+      <div class="benefit-grid">
+        <article><div class="benefit-icon">⌕</div><h3>Easy discovery</h3><p>Search and filter models by brand, category and price.</p></article>
+        <article><div class="benefit-icon">⇄</div><h3>Clear comparisons</h3><p>See important specifications together in one simple table.</p></article>
+        <article><div class="benefit-icon">✦</div><h3>Helpful suggestions</h3><p>Get a starting recommendation based on your needs and budget.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer><a class="logo" href="#"><span class="logo-mark">L</span> LapCompare</a><p>Made for smarter laptop decisions. <span>© 2026 LapCompare student project.</span></p><a href="#top">Back to top ↑</a></footer>
+  <script src="script.js"></script>
+</body>
+</html>
