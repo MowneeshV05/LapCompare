@@ -277,11 +277,43 @@ function toast(message) {
     toastTimer = setTimeout(() => el.classList.remove("show"), 2800);
 }
 
+function updateBadges() {
+    const compCount = compareIds().length;
+    const favCount = state.favorites.length;
+
+    const navComp = $("#navCompareCount");
+    const navFav = $("#navFavCount");
+    if (navComp) { navComp.textContent = compCount; navComp.hidden = compCount === 0; }
+    if (navFav) { navFav.textContent = favCount; navFav.hidden = favCount === 0; }
+
+    const dashComp = $("#dashCompareStatus");
+    const dashFav = $("#dashFavStatus");
+    if (dashComp) dashComp.textContent = `${compCount} selected`;
+    if (dashFav) dashFav.textContent = `${favCount} saved`;
+}
+
 function refresh() {
     renderExplore();
     renderFavorites();
     renderCompare();
     renderFinder();
+    updateBadges();
+}
+
+const TAB_IDS = ["home", "explore", "compare", "finder", "favorites"];
+
+function switchTab(id, pushHash = true) {
+    const targetId = TAB_IDS.includes(id) ? id : "home";
+    $$(".tab-panel").forEach(panel => { panel.hidden = panel.id !== targetId; });
+    $$("#mainNav a[role='tab']").forEach(link => {
+        const active = link.getAttribute("href") === "#" + targetId;
+        link.classList.toggle("active", active);
+        link.setAttribute("aria-selected", String(active));
+    });
+    if (pushHash && location.hash !== "#" + targetId) {
+        history.pushState(null, "", "#" + targetId);
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
 const debounce = (fn, ms = 150) => {
@@ -303,6 +335,8 @@ function init() {
     // Live counts instead of hard-coded numbers
     $("#statModels").textContent = $("#featModels").textContent = laptops.length;
     $("#statBrands").textContent = brands.length;
+    if ($("#dashModels")) $("#dashModels").textContent = laptops.length;
+    if ($("#dashBrands")) $("#dashBrands").textContent = brands.length;
 
     // Filters
     $("#searchInput").addEventListener("input", debounce(renderExplore));
@@ -355,14 +389,17 @@ function init() {
         if (e.target.matches("a")) { nav.classList.remove("open"); menuBtn.setAttribute("aria-expanded", "false"); }
     });
 
-    // Highlight the nav link for the section in view
-    const links = $$("nav a");
-    const spy = new IntersectionObserver(entries => entries.forEach(entry => {
-        if (entry.isIntersecting) {
-            links.forEach(a => a.classList.toggle("active", a.hash === "#" + entry.target.id));
-        }
-    }), { rootMargin: "-45% 0px -50% 0px" });
-    $$("section[id]").forEach(s => spy.observe(s));
+    // Tab navigation for all internal #section links
+    document.addEventListener("click", e => {
+        const link = e.target.closest('a[href^="#"]');
+        if (!link) return;
+        const id = link.getAttribute("href").slice(1);
+        if (!TAB_IDS.includes(id)) return;
+        e.preventDefault();
+        switchTab(id);
+    });
+    window.addEventListener("hashchange", () => switchTab(location.hash.slice(1), false));
+    switchTab(location.hash.slice(1) || "home", false);
 
     refresh();
 }

@@ -16,18 +16,19 @@
 <header class="navbar">
     <a href="#home" class="logo" aria-label="LapCompare home"><img src="images/logo.jpg" alt="LapCompare wizard logo, since 2026"></a>
     <button class="menu-btn" id="menuBtn" aria-label="Toggle menu" aria-expanded="false" aria-controls="mainNav">☰</button>
-    <nav id="mainNav" aria-label="Main">
-        <a href="#home">Home</a>
-        <a href="#explore">Explore</a>
-        <a href="#compare">Compare</a>
-        <a href="#finder">Laptop Finder</a>
-        <a href="#favorites">Favorites</a>
+    <nav id="mainNav" aria-label="Main" role="tablist">
+        <a href="#home" role="tab" aria-selected="true" class="active">Dashboard</a>
+        <a href="#explore" role="tab" aria-selected="false">Explore</a>
+        <a href="#compare" role="tab" aria-selected="false">Compare <span class="tab-badge" id="navCompareCount" hidden>0</span></a>
+        <a href="#finder" role="tab" aria-selected="false">Laptop Finder</a>
+        <a href="#favorites" role="tab" aria-selected="false">Favorites <span class="tab-badge" id="navFavCount" hidden>0</span></a>
     </nav>
     <a href="#explore" class="nav-btn">Explore Laptops ↗</a>
 </header>
 
 <main>
-<section class="hero" id="home">
+<section id="home" class="tab-panel" role="tabpanel">
+<div class="hero">
     <div class="hero-content">
         <div class="tag">✦ THE SMARTER WAY TO CHOOSE</div>
         <h1>Find Your Next<br><span>Perfect Laptop.</span></h1>
@@ -48,7 +49,7 @@
         <div class="floating-card card-one">⚡ Performance first</div>
         <div class="floating-card card-two">✦ Smart recommendations</div>
     </div>
-</section>
+</div>
 
 <section class="features" aria-label="Highlights">
     <div>⚡ Smart comparison</div>
@@ -57,7 +58,44 @@
     <div>🎯 Budget finder</div>
 </section>
 
-<section class="section" id="explore">
+<section class="section dashboard-section" aria-label="Dashboard overview">
+    <div class="section-heading">
+        <div>
+            <span class="eyebrow">QUICK DASHBOARD</span>
+            <h2>Jump Right <span>In</span></h2>
+            <p>Pick a workspace tab or filter directly by what you need.</p>
+        </div>
+    </div>
+    <div class="dashboard-grid">
+        <a href="#explore" class="dash-card">
+            <span class="dash-icon">💻</span>
+            <h3>Explore Catalog</h3>
+            <p>Browse <strong id="dashModels">45</strong> laptops across <strong id="dashBrands">10</strong> brands with budget & spec filters.</p>
+            <span class="dash-link">Open Explore →</span>
+        </a>
+        <a href="#compare" class="dash-card">
+            <span class="dash-icon">⚖️</span>
+            <h3>Side-by-Side Compare</h3>
+            <p>Compare up to 3 laptops with highlighted best specs. <strong id="dashCompareStatus">0 selected</strong>.</p>
+            <span class="dash-link">Open Compare →</span>
+        </a>
+        <a href="#finder" class="dash-card">
+            <span class="dash-icon">🎯</span>
+            <h3>Smart Laptop Finder</h3>
+            <p>Answer 2 quick questions to get tailored picks for your budget.</p>
+            <span class="dash-link">Open Finder →</span>
+        </a>
+        <a href="#favorites" class="dash-card">
+            <span class="dash-icon">♥</span>
+            <h3>Saved Favorites</h3>
+            <p>Keep your shortlist handy. <strong id="dashFavStatus">0 saved</strong> in your browser.</p>
+            <span class="dash-link">Open Favorites →</span>
+        </a>
+    </div>
+</section>
+</section>
+
+<section class="section tab-panel" id="explore" role="tabpanel" hidden>
     <div class="section-heading">
         <div>
             <span class="eyebrow">DISCOVER YOUR OPTIONS</span>
@@ -91,7 +129,7 @@
     <p class="footnote">*Battery hours are estimates. Scores are a rough guide based on CPU, GPU, RAM, storage, battery and weight, not a benchmark.</p>
 </section>
 
-<section class="compare-section section" id="compare">
+<section class="compare-section section tab-panel" id="compare" role="tabpanel" hidden>
     <div class="section-heading">
         <div>
             <span class="eyebrow">MAKE THE RIGHT DECISION</span>
@@ -111,7 +149,7 @@
     <div id="comparisonResult" aria-live="polite"></div>
 </section>
 
-<section class="section finder-section" id="finder">
+<section class="section finder-section tab-panel" id="finder" role="tabpanel" hidden>
     <div class="section-heading">
         <div>
             <span class="eyebrow">PERSONALIZED SUGGESTIONS</span>
@@ -145,7 +183,7 @@
     <div class="product-grid" id="finderResult"></div>
 </section>
 
-<section class="section favorites-section" id="favorites">
+<section class="section favorites-section tab-panel" id="favorites" role="tabpanel" hidden>
     <div class="section-heading">
         <div>
             <span class="eyebrow">YOUR COLLECTION</span>
